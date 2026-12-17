@@ -41,25 +41,9 @@ jobs:
     outputs:
       private_image: ${{ steps.check_private.outputs.private_image }}
     steps:
-      # save docker files
-      - name: Move /var/lib/docker/
+      - name: Clean up Docker images
         if: ${{ !github.event.act }}
-        run: sudo mv /var/lib/docker/ "${GITHUB_WORKSPACE}/docker"
-      - name: Maximize build space
-        if: ${{ !github.event.act }}
-        uses: easimon/maximize-build-space@master
-        with:
-          build-mount-path: /var/lib/docker/
-          remove-dotnet: "true"
-          remove-android: "true"
-          remove-haskell: "true"
-          remove-codeql: "true"
-          remove-docker-images: "true"
-      - name: Restore /var/lib/docker/
-        if: ${{ !github.event.act }}
-        run: |
-          sudo rsync -aPq "${GITHUB_WORKSPACE}/docker/" /var/lib/docker
-          sudo rm -rf "${GITHUB_WORKSPACE}/docker"
+        run: docker image prune -af
       - name: Checkout
         uses: actions/checkout@v4
       - name: Get docker repo name
