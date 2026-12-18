@@ -51,10 +51,20 @@ jobs:
           filters: ".github/tags.yml"
           token: ""
 
+  check-dockerfile-versions:
+    name: check-dockerfile-versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-test the version check
+        run: python3 -m unittest discover -s .github/workflows/scripts/tests -v
+      - name: Version label and subject tag must match the version folder
+        run: python3 .github/workflows/scripts/check_dockerfile_versions.py
+
   pre-build-verification:
     runs-on: ubuntu-latest
     name: pre-build-verification
-    needs: [dockerfile-changes]
+    needs: [dockerfile-changes, check-dockerfile-versions]
     if: needs.dockerfile-changes.outputs.docker-images != '[]'
     strategy:
       fail-fast: false
@@ -167,6 +177,7 @@ jobs:
     needs:
       [
         dockerfile-changes,
+        check-dockerfile-versions,
         pre-build-verification,
         build-amd64-jfrog,
         build-arm64-jfrog,

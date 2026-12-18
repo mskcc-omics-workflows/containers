@@ -1,0 +1,11 @@
+# Known violations of check_dockerfile_versions.py that predate the check.
+# Format: <name>/<version> <kind>   # reason   (kind: layout | label | tag)
+# Entries print as WARN instead of failing. Do NOT add new images here: fix the
+# Dockerfile instead. Remove an entry when its folder is fixed (stale entries fail).
+# Fixing any of these edits the folder, which triggers a rebuild and re-push of that image.
+lohhla/0.0.1 label            # label is the tool version (LOHHLA_VERSION=1.1.7), not the image version
+mutect1/1.1.4 label           # label left at 1.0.0
+neoantigen-editing/1.1 tag    # NEOANTIGEN_EDITING_TAG pins an upstream commit SHA, not a version tag
+oncokb/3.4.1 label            # label left at 1.0.0
+testapp/0.0.2 label           # test image; label left at 0.0.1
+vardictjava/1.5.1 label       # label is BUILD_VERSION=0.0.1, not the folder version
