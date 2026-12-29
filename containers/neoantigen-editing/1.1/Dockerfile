@@ -13,7 +13,7 @@ LABEL org.opencontainers.image.vendor="MSKCC-OMICS-WORKFLOWS" \
       org.opencontainers.image.description="Tools for computing neoantigen qualities and for performing clone composition predictions."
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV NEOANTIGEN_EDITING_TAG cd97838f6a84a2730b4d690110d1e2b7479dcc90
+ENV NEOANTIGEN_EDITING_TAG 6877bf296ce96f357c101f91a6d8e123742eb8a6
 ENV PATH="/usr/bin/NeoantigenEditing:${PATH}"
 
 RUN apt-get update -y \
